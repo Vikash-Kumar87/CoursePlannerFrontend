@@ -1,0 +1,60 @@
+<div class="timetable-page">
+  <h2>📅 Timetable Management</h2>
+
+  <!-- Status Message -->
+  <p *ngIf="message" class="message">{{ message }}</p>
+
+  <!-- 🔹 Get All Timetables -->
+  <div class="form">
+    <button (click)="loadAll()">📖 Get All Timetables</button>
+  </div>
+
+  <!-- 🔹 Auto-generate Timetable -->
+  <div class="form">
+    <input [(ngModel)]="studentId" placeholder="Enter Student ID">
+    <input [(ngModel)]="semester" placeholder="Enter Semester">
+    <button (click)="generate()">⚡ Auto-Generate Timetable</button>
+  </div>
+
+  <!-- 🔹 Get Timetables by Student -->
+  <div class="form">
+    <input [(ngModel)]="searchStudentId" placeholder="Search by Student ID">
+    <button (click)="getByStudent()">🔍 Get by Student</button>
+  </div>
+
+  <!-- 🔹 Get Timetables by Semester -->
+  <div class="form">
+    <input [(ngModel)]="searchSemester" placeholder="Search by Semester">
+    <button (click)="getBySemester()">🔍 Get by Semester</button>
+  </div>
+
+  <!-- Timetables List -->
+  <div class="timetable-list" *ngIf="timetables.length > 0; else noData">
+    <div *ngFor="let tt of timetables" class="timetable-card">
+      <h3>👨‍🎓 {{ tt.studentId }} | 📖 Semester: {{ tt.semester }}</h3>
+
+      <!-- ✅ Table View -->
+      <table class="timetable-table">
+        <thead>
+          <tr>
+            <th>Course ID</th>
+            <th>Day</th>
+            <th>Time</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let c of tt.courses">
+            <td>{{ c.courseId }}</td>
+            <td>{{ c.day }}</td>
+            <td>{{ c.time }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- No Timetable -->
+  <ng-template #noData>
+    <p class="empty">⚠ No timetables found.</p>
+  </ng-template>
+</div>

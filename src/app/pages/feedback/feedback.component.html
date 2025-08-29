@@ -1,0 +1,29 @@
+<div class="max-w-3xl mx-auto p-6">
+  <div class="card bg-white dark:bg-gray-900 rounded-2xl shadow-lg p-6">
+    <!-- Title -->
+    <h2 class="text-2xl font-bold mb-4 text-indigo-600 dark:text-indigo-400">
+      💬 Feedback
+    </h2>
+
+    <!-- Feedback Textarea -->
+    <textarea class="input h-32 w-full resize-none"
+              [(ngModel)]="text"
+              placeholder="Share your feedback...">
+    </textarea>
+
+    <!-- Actions -->
+    <div class="mt-4 flex items-center gap-3">
+      <button class="btn" (click)="analyze()">🔎 Analyze</button>
+      
+      <span *ngIf="sentiment"
+            class="badge"
+            [ngClass]="{
+              'bg-green-100 text-green-700 dark:bg-green-700 dark:text-green-300': sentiment === 'positive',
+              'bg-yellow-100 text-yellow-700 dark:bg-yellow-700 dark:text-yellow-300': sentiment === 'neutral',
+              'bg-red-100 text-red-700 dark:bg-red-700 dark:text-red-300': sentiment === 'negative'
+            }">
+        Sentiment: {{ sentiment }}
+      </span>
+    </div>
+  </div>
+</div>

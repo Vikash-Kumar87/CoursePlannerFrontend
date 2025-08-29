@@ -1,0 +1,26 @@
+<div class="max-w-3xl mx-auto p-6">
+  <!-- Card -->
+  <div class="card bg-white dark:bg-gray-900 rounded-2xl shadow-lg p-6">
+    <h2 class="text-2xl font-bold mb-2 text-indigo-600 dark:text-indigo-400 flex items-center gap-2">
+      📅 Calendar Integration
+    </h2>
+    <p class="text-sm text-gray-600 dark:text-gray-400 mb-6">
+      Connect your calendar to sync <span class="font-medium">classes</span> and <span class="font-medium">deadlines</span>.
+    </p>
+
+    <!-- Buttons -->
+    <div class="flex flex-wrap gap-3">
+      <button class="btn flex items-center gap-2" (click)="connect('google')">
+        <img src="assets/google.png" alt="Google" class="w-5 h-5"> Connect Google Calendar
+      </button>
+      <button class="btn-outline flex items-center gap-2" (click)="connect('outlook')">
+        <img src="assets/outlook.png" alt="Outlook" class="w-5 h-5"> Connect Outlook
+      </button>
+    </div>
+
+    <!-- Info -->
+    <p class="mt-6 text-sm text-gray-500 dark:text-gray-400">
+      ✅ Once connected, your events will appear here in a calendar view.
+    </p>
+  </div>
+</div>

@@ -1,0 +1,80 @@
+<header class="border-b border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-md">
+  <nav class="container-page flex items-center justify-between p-4">
+    <!-- Left: Logo + Menu -->
+    <div class="flex items-center gap-4">
+      <!-- Menu Button (Mobile only) -->
+      <button
+        class="md:hidden text-gray-800 dark:text-gray-200"
+        (click)="toggleMenu()">
+        ☰
+      </button>
+
+      <!-- Logo -->
+      <span class="text-xl font-semibold text-indigo-600 dark:text-indigo-400">
+        🎓 Course Planner
+      </span>
+    </div>
+
+    <!-- Desktop Menu -->
+    <div class="hidden md:flex gap-6">
+      <a routerLink="/" class="nav-link">Home</a>
+      <a routerLink="/course-registration" class="nav-link">Courses</a>
+      <a routerLink="/timetable" class="nav-link">Timetable</a>
+      <a routerLink="/degree-progress" class="nav-link">Progress</a>
+      <a routerLink="/analytics" class="nav-link">Analytics</a>
+      <a routerLink="/calendar" class="nav-link">Calendar</a>
+      <a routerLink="/elective-matcher" class="nav-link">Recommendations</a>
+      <a routerLink="/feedback" class="nav-link">Feedback</a>
+    </div>
+
+    <!-- Desktop Auth -->
+    <div class="hidden md:flex items-center gap-3">
+      <ng-container *ngIf="auth.isLoggedIn(); else authLinksDesktop">
+        <span class="badge">Hi, {{ auth.user()?.name || 'User' }}</span>
+        <button class="btn-outline" (click)="logout()">Logout</button>
+      </ng-container>
+      <ng-template #authLinksDesktop>
+        <a routerLink="/login" class="btn">Login</a>
+        <a routerLink="/signup" class="btn">Signup</a>
+      </ng-template>
+    </div>
+  </nav>
+</header>
+
+<!-- Mobile Sidebar + Fullscreen Overlay -->
+<div *ngIf="isMenuOpen && isMobile" class="fixed inset-0 z-50 flex">
+  <!-- 🔹 Black Overlay (background hide) -->
+  <div class="absolute inset-0 bg-black bg-opacity-95" (click)="closeMenu()"></div>
+
+  <!-- Sidebar -->
+  <div class="relative w-3/4 sm:w-1/2 h-full bg-gradient-to-br from-indigo-600 via-violet-500 to-pink-500 shadow-lg flex flex-col py-10 px-6 space-y-6 text-white text-lg animate-slideIn">
+    <!-- Close Button -->
+    <button
+      class="absolute top-4 right-4 text-white text-2xl"
+      (click)="closeMenu()">✖</button>
+
+    <a routerLink="/" (click)="closeMenu()" class="nav-link">Home</a>
+    <a routerLink="/course-registration" (click)="closeMenu()" class="nav-link">Courses</a>
+    <a routerLink="/timetable" (click)="closeMenu()" class="nav-link">Timetable</a>
+    <a routerLink="/degree-progress" (click)="closeMenu()" class="nav-link">Progress</a>
+    <a routerLink="/analytics" (click)="closeMenu()" class="nav-link">Analytics</a>
+    <a routerLink="/calendar" (click)="closeMenu()" class="nav-link">Calendar</a>
+    <a routerLink="/elective-matcher" (click)="closeMenu()" class="nav-link">Recommendations</a>
+    <a routerLink="/feedback" (click)="closeMenu()" class="nav-link">Feedback</a>
+
+    <!-- Auth Buttons -->
+    <div class="mt-6">
+      <ng-container *ngIf="auth.isLoggedIn(); else authLinksMobile">
+        <span class="badge block mb-2">Hi, {{ auth.user()?.name || 'User' }}</span>
+        <button class="btn-outline w-full" (click)="logout()">Logout</button>
+      </ng-container>
+      <ng-template #authLinksMobile>
+        <a routerLink="/login" (click)="closeMenu()" class="btn w-full mb-2">Login</a>
+        <a routerLink="/signup" (click)="closeMenu()" class="btn w-full">Signup</a>
+      </ng-template>
+    </div>
+  </div>
+</div>
+
+<!-- 🔹 This is required for routing -->
+<router-outlet></router-outlet>

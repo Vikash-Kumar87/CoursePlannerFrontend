@@ -1,0 +1,74 @@
+<div class="login-wrapper">
+  <!-- Logo -->
+  <div class="university-logo">
+    <i class="fas fa-graduation-cap"></i>
+    <span>UniPlanner</span>
+  </div>
+
+  <!-- Login Card -->
+  <div class="login-container">
+    <div class="card-header">
+      <h2>Welcome</h2>
+    </div>
+
+    <div class="card-content">
+      <!-- Angular Reactive Form -->
+      <form class="login-form" [formGroup]="form" (ngSubmit)="submit()">
+        
+        <!-- Email -->
+        <div class="form-field">
+          <label for="email"><i class="fas fa-envelope"></i> Email Address</label>
+          <i class="fas fa-envelope input-icon"></i>
+          <input 
+            id="email" 
+            type="email" 
+            formControlName="email" 
+            placeholder="Enter your email">
+        </div>
+
+        <!-- Password -->
+        <div class="form-field">
+          <label for="password"><i class="fas fa-lock"></i> Password</label>
+          <i class="fas fa-lock input-icon"></i>
+          <input 
+            id="password" 
+            type="password" 
+            formControlName="password" 
+            placeholder="Enter your password">
+        </div>
+
+        <!-- Forgot password -->
+        <div class="forgot-password">
+          <a href="#">Forgot password?</a>
+        </div>
+
+        <!-- Error -->
+        <div *ngIf="error" class="error-message">
+          <span class="error-icon">⚠</span>
+          <span class="error-text">{{ error }}</span>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="submit-button">
+          <span class="button-text">Sign In</span>
+          <span class="button-icon">→</span>
+        </button>
+
+        <div class="divider">Or continue with</div>
+
+        <!-- Google Login -->
+        <button type="button" class="google-btn">
+          <img src="https://www.gstatic.com/images/branding/product/1x/gsa_512dp.png" alt="Google Logo" class="google-logo">
+          <span>Sign up with Google</span>
+        </button>
+      </form>
+    </div>
+
+    <div class="card-footer">
+      <p>No account? 
+        <a routerLink="/signup" class="auth-link">Sign up</a>
+      </p>
+    </div>
+  </div>
+</div>
+

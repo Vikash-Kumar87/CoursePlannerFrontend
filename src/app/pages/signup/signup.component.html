@@ -1,0 +1,99 @@
+<div class="login-wrapper">
+<!-- University Logo -->
+<div class="university-logo">
+  <i class="fas fa-graduation-cap"></i>
+  <span>UniPlanner</span>
+</div>
+
+<!-- Center Wrapper -->
+<div class="page-wrapper">
+  <div class="signup-container">
+    
+    <!-- Header -->
+    <div class="card-header">
+      <h2>Create Your Account</h2>
+    </div>
+
+    <!-- Content -->
+    <div class="card-content">
+      <!-- Angular Reactive Form -->
+      <form class="signup-form" [formGroup]="form" (ngSubmit)="submit()">
+        
+        <!-- Full Name -->
+        <div class="form-field">
+          <label for="name"><i class="fas fa-user"></i> Full Name</label>
+          <i class="fas fa-user input-icon"></i>
+          <input id="name" type="text" formControlName="name" placeholder="Enter your full name">
+        </div>
+
+        <!-- Email -->
+        <div class="form-field">
+          <label for="email"><i class="fas fa-envelope"></i> Email Address</label>
+          <i class="fas fa-envelope input-icon"></i>
+          <input id="email" type="email" formControlName="email" placeholder="Enter your email">
+        </div>
+
+        <!-- Role -->
+        <div class="form-field">
+          <label for="role"><i class="fas fa-user-tag"></i> Account Type</label>
+          <i class="fas fa-user-tag input-icon"></i>
+          <select id="role" formControlName="role">
+            <option value="">Select your role</option>
+            <option value="student">Student</option>
+            <option value="faculty">Faculty</option>
+            <option value="admin">Administrator</option>
+          </select>
+        </div>
+
+        <!-- Password -->
+<div class="form-field">
+  <label for="password"><i class="fas fa-lock"></i> Password</label>
+  <i class="fas fa-lock input-icon"></i>
+  <input id="password" type="password" formControlName="password" placeholder="Create a secure password">
+  <p class="password-hint">Password must be at least 6 characters</p>
+</div>
+
+<!-- Confirm Password -->
+<div class="form-field">
+  <label for="confirm-password"><i class="fas fa-lock"></i> Confirm Password</label>
+  <i class="fas fa-lock input-icon"></i>
+  <input id="confirm-password" type="password" formControlName="confirmPassword" placeholder="Confirm your password">
+  <p *ngIf="form.errors?.['passwordMismatch'] && form.get('confirmPassword')?.touched" class="error-text">
+    ⚠ Passwords do not match
+  </p>
+</div>
+
+
+
+        <!-- Error -->
+        <div *ngIf="error" class="error-message">
+          <span class="error-icon">⚠</span>
+          <span class="error-text">{{ error }}</span>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="submit-button">
+          <span>Create Account</span>
+          <span class="button-icon">→</span>
+        </button>
+
+        <!-- Divider -->
+        <div class="divider">Or continue with</div>
+
+        <!-- Google Signup -->
+        <button type="button" class="google-btn">
+          <img src="https://www.gstatic.com/images/branding/product/1x/gsa_512dp.png" alt="Google Logo" class="google-logo">
+          <span>Sign up with Google</span>
+        </button>
+      </form>
+    </div>
+
+    <!-- Footer -->
+    <div class="card-footer">
+      <p>Already have an account? 
+        <a routerLink="/login" class="auth-link">Login</a>
+      </p>
+    </div>
+  </div>
+</div>
+</div>

@@ -1,0 +1,50 @@
+<div class="container">
+  <h2>📘 Student Recommendations</h2>
+
+  <!-- Search / Generate -->
+  <div class="form" style="margin-bottom: 15px;">
+    <input [(ngModel)]="studentId" placeholder="Enter Student ID" />
+    <button (click)="loadByStudent()" [disabled]="loading || !studentId">Load</button>
+    <button (click)="autoGenerate()" [disabled]="loading || !studentId">AI Generate</button>
+    <span *ngIf="loading" style="margin-left: 10px;">⏳ Generating...</span>
+  </div>
+
+  <!-- Recommendations Table -->
+  <table border="1" class="recommendation-table" style="width: 100%; border-collapse: collapse;">
+    <thead>
+      <tr>
+        <th>Student ID</th>
+        <th>Course ID</th>
+        <th>Message</th>
+        <th>Short Message</th>
+        <th>Reason</th>
+        <th>Status</th>
+        <th>Timestamp</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let rec of recommendations">
+        <td>{{ rec.studentId }}</td>
+        <td>{{ rec.courseId }}</td>
+        <td>{{ rec.message }}</td>
+        <td>{{ rec.shortMessage }}</td>
+        <td>{{ rec.reason }}</td>
+        <td>
+          <span [ngClass]="{'seen-status': rec.status === 'seen', 'unseen-status': rec.status !== 'seen'}">
+            {{ rec.status }}
+          </span>
+        </td>
+        <td>{{ rec.timestamp ? (rec.timestamp | date:'short') : 'N/A' }}</td>
+        <td>
+          <button (click)="markSeen(rec.id!)" [disabled]="rec.status === 'seen'">Mark Seen</button>
+          <button (click)="confirmDelete(rec.id!)">Delete</button>
+        </td>
+      </tr>
+      <tr *ngIf="recommendations.length === 0">
+        <td colspan="8" style="text-align: center;">No recommendations found.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+

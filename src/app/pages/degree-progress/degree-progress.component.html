@@ -1,0 +1,38 @@
+<div class="max-w-3xl mx-auto p-6">
+  <div class="card bg-white dark:bg-gray-900 rounded-2xl shadow-lg p-6">
+    <!-- Header -->
+    <h2 class="text-2xl font-bold mb-4 text-indigo-600 dark:text-indigo-400">
+      🎯 Degree Progress
+    </h2>
+
+    <!-- Overall Progress -->
+    <div class="mb-4 text-gray-700 dark:text-gray-300">
+      Credits completed:
+      <strong class="text-indigo-600 dark:text-indigo-400">{{ completedCredits }}</strong> /
+      {{ totalCredits }}
+      ({{ percent }}%)
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-4 overflow-hidden">
+      <div class="h-4 bg-indigo-600 transition-all duration-500"
+           [style.width.%]="percent"></div>
+    </div>
+
+    <!-- Categories -->
+    <ul class="mt-6 space-y-3 text-sm">
+      <li class="flex items-center gap-2">
+        <span class="badge">Core</span>
+        <span class="text-gray-700 dark:text-gray-300">Completed: 8 / 20</span>
+      </li>
+      <li class="flex items-center gap-2">
+        <span class="badge">Electives</span>
+        <span class="text-gray-700 dark:text-gray-300">Completed: 4 / 10</span>
+      </li>
+      <li class="flex items-center gap-2">
+        <span class="badge">Labs</span>
+        <span class="text-gray-700 dark:text-gray-300">Completed: 2 / 6</span>
+      </li>
+    </ul>
+  </div>
+</div>

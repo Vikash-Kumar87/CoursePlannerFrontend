@@ -1,0 +1,261 @@
+:root {
+  --primary: #4361ee;
+  --secondary: #3a0ca3;
+  --accent: #7209b7;
+  --success: #4cc9f0;
+  --warning: #f72585;
+  --danger: #e63946;
+  --light: #f8f9fa;
+  --dark: #2b2d42;
+  --gray: #6c757d;
+  --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  --transition: all 0.3s ease;
+  --math-bg: #1a1a2e;
+  --math-primary: #4cc9f0;
+  --math-secondary: #4361ee;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem;
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  color: var(--light);
+  background: var(--math-bg);
+  min-height: 100vh;
+}
+
+h2 {
+  text-align: center;
+  font-size: 2.8rem;
+  margin-bottom: 2rem;
+  color: var(--math-primary);
+  text-shadow: 0 0 15px rgba(76, 201, 240, 0.5);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.form {
+  background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+  padding: 2rem;
+  border-radius: 16px;
+  margin-bottom: 2.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  border: 1px solid rgba(67, 97, 238, 0.2);
+  box-shadow: var(--card-shadow);
+}
+
+.form input {
+  padding: 1rem 1.2rem;
+  border: 2px solid #1f4068;
+  border-radius: 12px;
+  font-size: 1rem;
+  transition: var(--transition);
+  background: #1a1a2e;
+  color: white;
+  font-family: 'Poppins', sans-serif;
+  flex: 1;
+  min-width: 250px;
+}
+
+.form input::placeholder {
+  color: #6c757d;
+}
+
+.form input:focus {
+  outline: none;
+  border-color: var(--math-primary);
+  box-shadow: 0 0 0 4px rgba(76, 201, 240, 0.2);
+  background: #16213e;
+  transform: translateY(-2px);
+}
+
+.form button {
+  padding: 1rem 1.8rem;
+  background: linear-gradient(135deg, var(--math-primary) 0%, var(--math-secondary) 100%);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 6px 18px rgba(67, 97, 238, 0.35);
+  font-family: 'Poppins', sans-serif;
+  letter-spacing: 0.5px;
+}
+
+.form button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(67, 97, 238, 0.5);
+}
+
+.form button:nth-child(3) {
+  background: linear-gradient(135deg, var(--accent) 0%, #560bad 100%);
+  box-shadow: 0 6px 18px rgba(114, 9, 183, 0.35);
+}
+
+.form span {
+  color: var(--math-primary);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.recommendation-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  border-radius: 16px;
+  overflow: hidden;
+  background: #16213e;
+  margin-top: 2rem;
+}
+
+.recommendation-table th {
+  background: linear-gradient(135deg, var(--math-secondary) 0%, #240046 100%);
+  color: white;
+  padding: 1.2rem;
+  text-align: left;
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: 0.5px;
+  border-bottom: 2px solid #1f4068;
+}
+
+.recommendation-table td {
+  padding: 1rem;
+  border-bottom: 1px solid #1f4068;
+  background: #1a1a2e;
+  transition: var(--transition);
+  color: white;
+}
+
+.recommendation-table tr:last-child td {
+  border-bottom: none;
+}
+
+.recommendation-table tr:hover td {
+  background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+  transform: translateY(-1px);
+}
+
+.recommendation-table button {
+  padding: 0.6rem 1rem;
+  background: linear-gradient(135deg, var(--math-primary) 0%, var(--math-secondary) 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+  margin-right: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.recommendation-table button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(67, 97, 238, 0.4);
+}
+
+.recommendation-table button:disabled {
+  background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.recommendation-table button:last-child {
+  background: linear-gradient(135deg, var(--danger) 0%, #d90429 100%);
+}
+
+.recommendation-table button:last-child:hover {
+  box-shadow: 0 4px 12px rgba(230, 57, 70, 0.4);
+}
+
+/* Status badges */
+.recommendation-table td:nth-child(6) {
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.recommendation-table td:nth-child(6):contains("seen") {
+  color: var(--success);
+}
+
+.recommendation-table td:nth-child(6):contains("new") {
+  color: var(--warning);
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+  .recommendation-table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 1.2rem;
+  }
+  
+  h2 {
+    font-size: 2.2rem;
+  }
+  
+  .form {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 1.5rem;
+  }
+  
+  .form input {
+    min-width: auto;
+  }
+  
+  .form button {
+    width: 100%;
+    margin-bottom: 0.5rem;
+  }
+  
+  .recommendation-table th,
+  .recommendation-table td {
+    padding: 0.8rem;
+    font-size: 0.9rem;
+  }
+  
+  .recommendation-table button {
+    padding: 0.5rem 0.8rem;
+    font-size: 0.8rem;
+    margin-right: 0.3rem;
+    margin-bottom: 0.3rem;
+  }
+}
+
+  .seen-status {
+    color: green;
+    font-weight: bold;
+  }
+  .unseen-status {
+    color: red;
+    font-weight: bold;
+  }
+  .recommendation-table th, .recommendation-table td {
+    padding: 8px;
+    text-align: left;
+  }
+  .form input {
+    padding: 5px;
+    margin-right: 5px;
+  }
+  .form button {
+    padding: 5px 10px;
+    margin-right: 5px;
+  }

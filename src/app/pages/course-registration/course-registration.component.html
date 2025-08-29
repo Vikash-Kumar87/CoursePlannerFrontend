@@ -1,0 +1,41 @@
+<div class="course-page">
+  <h2>📚 Course Registration</h2>
+
+  <!-- Message -->
+  <p *ngIf="message" class="message">{{ message }}</p>
+
+  <!-- Add Course -->
+  <div class="add-course-form">
+    <input [(ngModel)]="newCourse.code" placeholder="Course Code">
+    <input [(ngModel)]="newCourse.name" placeholder="Course Name">
+    <input type="number" [(ngModel)]="newCourse.credits" placeholder="Credits">
+    <input [(ngModel)]="newCourse.faculty" placeholder="Faculty Name">
+
+    <button (click)="addCourse()">➕ Add Course</button>
+  </div>
+
+  <hr />
+
+  <!-- List Courses -->
+  <ul>
+    <li *ngFor="let course of courses">
+      <div *ngIf="editingCourse?.id !== course.id">
+        {{ course.code }} - {{ course.name }} ({{ course.credits }} credits, Faculty: {{ course.faculty }})
+        <button (click)="editCourse(course)">✏ Edit</button>
+        <button (click)="deleteCourse(course.id!)">🗑 Delete</button>
+      </div>
+
+      <!-- Edit Mode -->
+      <div *ngIf="editingCourse as course">
+  <input [(ngModel)]="course.code" placeholder="Course Code">
+  <input [(ngModel)]="course.name" placeholder="Course Name">
+  <input type="number" [(ngModel)]="course.credits" placeholder="Credits">
+  <input [(ngModel)]="course.faculty" placeholder="Faculty">
+
+  <button (click)="updateCourse()">💾 Save</button>
+  <button (click)="cancelEdit()">❌ Cancel</button>
+</div>
+
+    </li>
+  </ul>
+</div>
